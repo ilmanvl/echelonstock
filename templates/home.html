@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <div class="page-card">
+    <div style="margin-bottom: 20px;">
+        <h1 style="margin: 0; font-size: 26px; font-weight: 700; color: var(--text-main);">Selamat Datang, Trader!</h1>
+        <p style="margin: 5px 0 0 0; font-size: 13px; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Market Intelligence Dashboard</p>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid var(--border); margin: 25px 0;">
+
+    <p style="font-size: 15px; line-height: 1.8; color: var(--text-main); margin-bottom: 30px;">
+        {{ description }}
+    </p>
+
+    <div class="insight-box">
+        <div class="insight-header">
+            <i class="bi bi-lightbulb-fill"></i> 
+            <span>Panduan Penggunaan</span>
+        </div>
+        
+        <ul class="insight-list">
+            <li>
+                <span>Silakan pilih menu <strong><i class="bi bi-robot"></i> Prediksi AI</strong> di sidebar kiri untuk memulai.</span>
+            </li>
+            <li>
+                <span>Sistem menyediakan 2 mode prediksi canggih:
+                    <span style="display: block; margin-top: 8px; color: var(--text-muted);">
+                        <strong style="color:var(--primary)"> Intraday (Per Jam):</strong> Prediksi pergerakan harga jam-per-jam untuk trading jangka pendek (selama 7 jam bursa).<br>
+                        <strong style="color:var(--primary)"> 1 Minggu (Harian):</strong> Proyeksi tren harga penutupan untuk 7 hari bursa ke depan.
+                    </span>
+                </span>
+            </li>
+            <li>
+                <span>Berita pasar terkini (di sidebar kanan) diambil secara <em>real-time</em> untuk membantu analisis fundamental Anda.</span>
+            </li>
+        </ul>
+    </div>
+
+  </div>
+{% endblock %}

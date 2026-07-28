@@ -1,0 +1,98 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Hasil Prediksi — <strong>{{ stock }}</strong></h2>
+<p style="margin-bottom: 20px; color: var(--text-muted);">Mode Prediksi:
+    <b>
+        {% if horizon == "1jam" %}
+            {{ steps }} Jam (Hourly Forecast) {% else %}
+            {{ horizon }} Hari
+        {% endif %}
+    </b>
+</p>
+
+<div class="tab-container">
+    
+    <input type="radio" name="tabs" id="tab1" checked>
+    <label for="tab1" class="tab-nav">📊 Grafik & Akurasi</label>
+    
+    <input type="radio" name="tabs" id="tab2">
+    <label for="tab2" class="tab-nav">🔮 Hasil Forecast</label>
+    
+    <input type="radio" name="tabs" id="tab3">
+    <label for="tab3" class="tab-nav">📋 Data Mentah</label>
+
+    <div class="tab-content content-1">
+        <h3>Grafik Evaluasi Model (Backtesting)</h3>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h4>RMSE (Akurasi Model)</h4>
+                <p>{{ metrics.RMSE }}</p>
+            </div>
+            <div class="metric-card">
+                <h4>MAPE (Akurasi Model)</h4>
+                <p>{{ metrics.MAPE }}</p>
+            </div>
+            <div class="metric-card">
+                <h4>MAE (Akurasi Model)</h4>
+                <p>{{ metrics.MAE }}</p>
+            </div>
+        </div>
+
+        <div class="chart-box">
+            {{ div | safe }}
+        </div>
+        
+        {{ script | safe }}
+
+    </div>
+
+    <div class="tab-content content-2">
+        <h3>🔮 Hasil Forecast ({{ steps }} Periode ke Depan)</h3>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Waktu Prediksi</th>
+                    <th>Harga (Rp)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dt, pr in predictions %}
+                <tr>
+                    <td>{{ dt }}</td>
+                    <td>Rp {{ pr }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="tab-content content-3">
+        <h3>📌 5 Data Harga Terbaru</h3>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Harga Penutupan (Rp)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t, v in raw_data %}
+                <tr>
+                    <td>{{ t }}</td>
+                    <td>Rp {{ v }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<a class="back-btn" href="/predict">← Kembali ke Halaman Prediksi</a>
+
+{% endblock %}

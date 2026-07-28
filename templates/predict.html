@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="page-card">
+    <h2>Prediksi</h2>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('predict') }}">
+      <label for="stock">Pilih Saham</label>
+      <select name="stock" id="stock">
+        {% for s in stocks %}
+          <option value="{{ s }}">{{ s }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="horizon">Horizon Prediksi</label>
+      <select name="horizon" id="horizon">
+        <option value="1jam">Intraday (Per Jam)</option>
+        <option value="7">1 Minggu (Harian)</option>
+      </select>
+
+      <button type="submit">Jalankan Prediksi</button>
+    </form>
+  </div>
+{% endblock %}
